@@ -114,16 +114,15 @@ details p{margin:12px 0 0;font-size:15px;line-height:1.8;color:var(--ink2)}
   <a href="index.html" style="display:flex;align-items:center;text-decoration:none;">
     <div class="fos-nav-logo">F</div><div class="fos-nav-wordmark">Factory-OS</div>
   </a>
-  <div class="fos-nav-links">
+  <button class="fos-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="fos-nav-links">☰</button>
+  <div class="fos-nav-links" id="fos-nav-links">
     <a href="gt.html" class="fos-nav-link active">게임치료사</a>
     <a href="index.html" class="fos-nav-link">홈</a>
     <a href="products.html" class="fos-nav-link">프로덕트</a>
-    <a href="research.html" class="fos-nav-link">연구·논문</a>
-    <a href="patents.html" class="fos-nav-link">특허출원</a>
     <a href="install.html" class="fos-nav-link">설치 가이드</a>
     <a href="about.html" class="fos-nav-link">회사 소개</a>
-    <a href="patents.html" class="fos-nav-link">특허 포트폴리오</a>
-    <a href="research.html" class="fos-nav-link">연구(진행중)</a>
+    <a href="research.html" class="fos-nav-link">연구·논문</a>
+    <a href="patents.html" class="fos-nav-link">특허출원</a>
     <a href="contact.html" class="fos-nav-link">문의</a>
   </div>
   <div class="fos-nav-right"><a href="login.html" class="btn btn-dark-outline" data-fos-auth>로그인</a></div>
@@ -400,6 +399,32 @@ details p{margin:12px 0 0;font-size:15px;line-height:1.8;color:var(--ink2)}
   window.addEventListener('scroll', function () { if (t) return; t = setTimeout(function () { t = null; sweep(); }, 120); }, { passive: true });
   window.addEventListener('resize', sweep);
   setTimeout(sweep, 400);
+})();
+</script>
+<style id="fos-nav-fix">
+/* 모바일 햄버거 nav [2026-12-09 fos-정은] */
+.fos-burger{display:none;background:none;border:0;font-size:22px;line-height:1;color:var(--deep,#2F5D50);cursor:pointer;padding:8px 10px;border-radius:8px;min-width:44px;min-height:44px}
+@media(max-width:900px){
+  .fos-nav{flex-wrap:nowrap;position:relative;padding:6px 14px;min-height:60px;gap:6px}
+  .fos-nav-wordmark{font-size:16px;margin-right:0}
+  .fos-nav-right{margin-left:auto;order:2}
+  .fos-burger{display:inline-flex;align-items:center;justify-content:center;order:3;margin-left:6px}
+  .fos-nav-links{display:none;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;
+    position:absolute;top:100%;left:0;right:0;background:#fff;padding:6px 16px 14px;
+    box-shadow:0 10px 24px rgba(0,0,0,.14);border-top:1px solid #eef1ef;max-height:76vh;overflow-y:auto;z-index:60;margin:0}
+  .fos-nav.open .fos-nav-links{display:flex}
+  .fos-nav-link{padding:13px 4px;font-size:15px;border-bottom:1px solid #f1f3f2}
+  .fos-nav-link.active{border-bottom:1px solid #f1f3f2;border-left:3px solid var(--deep,#2F5D50);padding-left:10px}
+}
+</style>
+<script>
+(function(){
+  var n=document.querySelector('.fos-nav'), b=document.querySelector('.fos-burger');
+  if(!n||!b) return;
+  function setOpen(o){ n.classList.toggle('open',o); b.setAttribute('aria-expanded',o?'true':'false'); b.textContent=o?'✕':'☰'; b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기'); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!n.classList.contains('open')); });
+  n.querySelectorAll('.fos-nav-links a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false); }); });
+  document.addEventListener('click',function(e){ if(!n.contains(e.target)) setOpen(false); });
 })();
 </script>
 <style id="fos-fab-fix">
