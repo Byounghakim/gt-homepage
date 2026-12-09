@@ -1,23 +1,8 @@
 /* integrations.js — 홈페이지 서버 연동 (2026-12-09 fos-정은)
    ①챗 위젯(우하단) → /chat/api/chat (qwen3:4b) ②문의 폼 → /fcs/api/v1/inquiry ③다운로드 → /dl/GT_v1.0.zip */
 (function () {
-  /* [소프트 2026-12-09 · 상규 터널방향 준비] API 오리진/접두사 자동 판별 — auth.js와 동일 규칙
-     기본(라이브)=맥 funnel+'/fcs' · win funnel/same-origin=접두사 없음 · ?api=/fos_api_base 강제 가능
-     /dl·/chat 은 맥 forwarder(8791/8793) 전용이라 MEDIA(=맥)로 고정 유지. */
-  var BASE = (function () {
-    var q = new URLSearchParams(location.search).get('api');
-    if (q) { try { localStorage.setItem('fos_api_base', q.replace(/\/$/, '')); } catch (e) {} return q.replace(/\/$/, ''); }
-    var s = '';
-    try { s = localStorage.getItem('fos_api_base') || ''; } catch (e) {}
-    if (s) return s.replace(/\/$/, '');
-    if (/desktop-3p1n9er/.test(location.hostname)) return 'https://desktop-3p1n9er.tail1e8f41.ts.net';
-    return "https://desktop-3p1n9er.tail1e8f41.ts.net";
-  })();
-  var PX = (BASE.indexOf('macbook-pro-54') >= 0) ? '/fcs' : '';
-  if (BASE === '') PX = '';
-  // [12-09 FCS /dl·/chat 프록시] GH Pages는 win 절대URL(공인 프록시 경유)
-  var MEDIA = 'https://desktop-3p1n9er.tail1e8f41.ts.net';
-  var DL = MEDIA + '/dl/GT_v1.0.zip';
+  var BASE = 'https://macbook-pro-54.tail1e8f41.ts.net';
+  var DL = BASE + '/dl/GT_v1.0.zip';
 
   /* ── ③ 다운로드 버튼 자동 배선 ───────────────────────── */
   function wireDownload() {
@@ -42,7 +27,7 @@
       var email = f('f-email'), phone = f('f-phone'), msg = f('f-msg');
       if (!email || !msg) { alert('이메일과 문의 내용을 입력해 주세요.'); return; }
       var old = btn.textContent; btn.disabled = true; btn.textContent = '보내는 중…';
-      fetch(BASE + PX + '/api/v1/inquiry', {
+      fetch(BASE + '/fcs/api/v1/inquiry', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: '', contact: email + (phone ? ' / ' + phone : ''), message: msg, source: 'homepage' })
       }).then(function (r) {
@@ -128,7 +113,7 @@
       var wait = add('a', 'AI 답변 준비 중… (최대 1분 소요)');
       var ctl = new AbortController();
       var to = setTimeout(function(){ try{ctl.abort();}catch(e){} }, 90000);
-      fetch(MEDIA + '/chat/api/chat', {
+      fetch(BASE + '/chat/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
         body: JSON.stringify({ model: 'qwen3:4b', stream: false, messages: history })
       }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
