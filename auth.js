@@ -2,21 +2,13 @@
    API: POST /fcs/api/v1/auth/signup · POST /fcs/api/v1/auth/login
         GET  /fcs/api/v1/auth/me (Bearer) · GET /fcs/api/v1/auth/install?install_id= */
 (function () {
-  /* [소프트 2026-12-09 · 상규 터널방향 준비] 오리진/접두사 자동 판별
-     - 기본(현 라이브): 맥 funnel = https://macbook-pro-54.tail1e8f41.ts.net + '/fcs' 접두사
-     - win funnel 직결(desktop-3p1n9er) 또는 same-origin: 접두사 없음('/api/v1')
-     - ?api=... 또는 localStorage 'fos_api_base' 로 강제 지정 가능(테스트/전환용) */
   var BASE = (function () {
     var q = new URLSearchParams(location.search).get('api');
     if (q) { try { localStorage.setItem('fos_api_base', q.replace(/\/$/, '')); } catch (e) {} return q.replace(/\/$/, ''); }
     var s = '';
     try { s = localStorage.getItem('fos_api_base') || ''; } catch (e) {}
-    if (s) return s.replace(/\/$/, '');
-    if (/desktop-3p1n9er/.test(location.hostname)) return 'https://desktop-3p1n9er.tail1e8f41.ts.net';
-    return "https://desktop-3p1n9er.tail1e8f41.ts.net";
+    return s || 'https://macbook-pro-54.tail1e8f41.ts.net';
   })();
-  var PX = (BASE.indexOf('macbook-pro-54') >= 0) ? '/fcs' : '';
-  if (BASE === '') PX = '';
   var K = { tok: 'fos_token', email: 'fos_email', iid: 'fos_install', exp: 'fos_exp' };
 
   function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -61,23 +53,23 @@
     expiresAt: function () { return Number(get(K.exp) || 0); },
     isLoggedIn: function () { var e = Number(get(K.exp) || 0); return !!get(K.tok) && (!e || e > Date.now()); },
     signup: function (email, password) {
-      return req(PX + '/api/v1/auth/signup', {
+      return req('/fcs/api/v1/auth/signup', {
         method: 'POST',
         body: { email: email, password: password, consent: { terms: true, privacy: true, guardian: true } }
       }).then(function (d) { save(d); return d; });
     },
     login: function (email, password) {
-      return req(PX + '/api/v1/auth/login', {
+      return req('/fcs/api/v1/auth/login', {
         method: 'POST', body: { email: email, password: password }
       }).then(function (d) { save(d); return d; });
     },
-    me: function () { return req(PX + '/api/v1/auth/me', { auth: true }).then(function (d) { save(d); return d; }); },
-    install: function (id) { return req(PX + '/api/v1/auth/install?install_id=' + encodeURIComponent(id || get(K.iid))); },
+    me: function () { return req('/fcs/api/v1/auth/me', { auth: true }).then(function (d) { save(d); return d; }); },
+    install: function (id) { return req('/fcs/api/v1/auth/install?install_id=' + encodeURIComponent(id || get(K.iid))); },
     /* 기기 상태(온라인·이벤트) — 서버 엔드포인트 준비되면 DEVICE_API=true 로 1줄 전환 */
     DEVICE_API: true,
     device: function () {
       if (!API.DEVICE_API) return Promise.resolve(null);
-      return req(PX + '/api/v1/auth/device', { auth: true }).catch(function () { return null; });
+      return req('/fcs/api/v1/auth/device', { auth: true }).catch(function () { return null; });
     },
     logout: function () { [K.tok, K.email, K.iid, K.exp].forEach(del); }
   };
