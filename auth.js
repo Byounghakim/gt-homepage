@@ -1,13 +1,13 @@
 /* auth.js — 홈페이지 가입·로그인·마이페이지 공용 (2026-12-09 fos-정은)
-   API: POST /fcs/api/v1/auth/signup · POST /fcs/api/v1/auth/login
-        GET  /fcs/api/v1/auth/me (Bearer) · GET /fcs/api/v1/auth/install?install_id= */
+   API: POST /api/v1/auth/signup · POST /api/v1/auth/login
+        GET  /api/v1/auth/me (Bearer) · GET /api/v1/auth/install?install_id= */
 (function () {
   var BASE = (function () {
     var q = new URLSearchParams(location.search).get('api');
     if (q) { try { localStorage.setItem('fos_api_base', q.replace(/\/$/, '')); } catch (e) {} return q.replace(/\/$/, ''); }
     var s = '';
     try { s = localStorage.getItem('fos_api_base') || ''; } catch (e) {}
-    return s || 'https://macbook-pro-54.tail1e8f41.ts.net';
+    return s || 'https://desktop-3p1n9er.tail1e8f41.ts.net';
   })();
   var K = { tok: 'fos_token', email: 'fos_email', iid: 'fos_install', exp: 'fos_exp' };
 
@@ -53,23 +53,23 @@
     expiresAt: function () { return Number(get(K.exp) || 0); },
     isLoggedIn: function () { var e = Number(get(K.exp) || 0); return !!get(K.tok) && (!e || e > Date.now()); },
     signup: function (email, password) {
-      return req('/fcs/api/v1/auth/signup', {
+      return req('/api/v1/auth/signup', {
         method: 'POST',
         body: { email: email, password: password, consent: { terms: true, privacy: true, guardian: true } }
       }).then(function (d) { save(d); return d; });
     },
     login: function (email, password) {
-      return req('/fcs/api/v1/auth/login', {
+      return req('/api/v1/auth/login', {
         method: 'POST', body: { email: email, password: password }
       }).then(function (d) { save(d); return d; });
     },
-    me: function () { return req('/fcs/api/v1/auth/me', { auth: true }).then(function (d) { save(d); return d; }); },
-    install: function (id) { return req('/fcs/api/v1/auth/install?install_id=' + encodeURIComponent(id || get(K.iid))); },
+    me: function () { return req('/api/v1/auth/me', { auth: true }).then(function (d) { save(d); return d; }); },
+    install: function (id) { return req('/api/v1/auth/install?install_id=' + encodeURIComponent(id || get(K.iid))); },
     /* 기기 상태(온라인·이벤트) — 서버 엔드포인트 준비되면 DEVICE_API=true 로 1줄 전환 */
     DEVICE_API: true,
     device: function () {
       if (!API.DEVICE_API) return Promise.resolve(null);
-      return req('/fcs/api/v1/auth/device', { auth: true }).catch(function () { return null; });
+      return req('/api/v1/auth/device', { auth: true }).catch(function () { return null; });
     },
     logout: function () { [K.tok, K.email, K.iid, K.exp].forEach(del); }
   };
