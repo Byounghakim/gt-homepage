@@ -399,8 +399,19 @@ details p{margin:12px 0 0;font-size:15px;line-height:1.8;color:var(--ink2)}
   window.addEventListener('scroll', function () { if (t) return; t = setTimeout(function () { t = null; sweep(); }, 120); }, { passive: true });
   window.addEventListener('resize', sweep);
   setTimeout(sweep, 400);
+  /* 페일세이프: 어떤 엔진/상황에서도 1.8s 후 전부 표시 (Safari 등에서 빈 화면 방지) */
+  setTimeout(function () { items.forEach(show); }, 1800);
+  window.addEventListener('load', function () { setTimeout(function () { items.forEach(show); }, 300); });
 })();
 </script>
+<style id="fos-safari-hardening">
+/* 실기기(Safari/모바일) 방어 하드닝 [2026-12-09 fos-정은] */
+/* clip = 스크롤 컨테이너를 만들지 않아 position:sticky(nav)를 깨지 않음 (Safari16+/Chrome90+) */
+html,body{overflow-x:clip}
+body{max-width:100%}
+img,svg,video{max-width:100%;height:auto}
+.sec table{max-width:100%}
+</style>
 <style id="fos-nav-fix">
 /* 모바일 햄버거 nav [2026-12-09 fos-정은] */
 .fos-burger{display:none;background:none;border:0;font-size:22px;line-height:1;color:var(--deep,#2F5D50);cursor:pointer;padding:8px 10px;border-radius:8px;min-width:44px;min-height:44px}
