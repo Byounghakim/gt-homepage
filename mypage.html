@@ -114,6 +114,7 @@ a { color: inherit; }
           <dt>마지막 연결</dt><dd id="dev-seen">—</dd>
           <dt>기록 수</dt><dd id="dev-events">—</dd>
         </dl>
+        <div id="dev-wait" hidden role="status" aria-live="polite" style="margin-top:12px;padding:12px 14px;border-radius:10px;background:#fff6e8;border:1px solid #f0d9a8;color:#8a6a1f;font-size:13.5px;line-height:1.6;"></div>
         <div id="verify-out" style="font-size:13px;color:rgba(0,0,0,0.55);line-height:1.6;margin-top:12px;" role="status" aria-live="polite">
           로그인한 계정의 설치 기기만 표시됩니다.
         </div>
@@ -194,29 +195,50 @@ a { color: inherit; }
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
+  function showWait(html) {
+    var b = $('dev-wait'); if (!b) return;
+    if (!html) { b.hidden = true; b.innerHTML = ''; return; }
+    b.hidden = false; b.innerHTML = html;
+  }
+  /* P5: last_seen 임계(180s) 또는 online=false → PC 꺼짐 대기모드 */
+  function applyDevice(d) {
+    if (!d) { return false; }
+    setBadge('dev-linked', d.linked ? '연결됨' : '미등록', d.linked ? 'ok' : 'off');
+    $('dev-seen').textContent = fmtSeen(d.last_seen);
+    $('dev-events').textContent = (typeof d.events === 'number') ? d.events.toLocaleString() + ' 건' : '—';
+    var t = d.last_seen ? new Date(d.last_seen).getTime() : 0;
+    var age = t ? (Date.now() - t) / 1000 : Infinity;
+    var online = (d.online === true) && (age <= 180 || !d.last_seen);
+    if (online) {
+      setBadge('dev-online', '온라인', 'ok');
+      showWait('');
+      return true;
+    }
+    setBadge('dev-online', '꺼져 있어요', 'off');
+    showWait('자녀 PC가 <b>꺼져 있어요</b>. PC를 켜면 <b>자동으로 연결</b>됩니다.<div style="margin-top:4px;color:#9a7a2a;font-size:12.5px;">마지막 연결: ' + fmtSeen(d.last_seen) + '</div>');
+    return false;
+  }
   function loadDevice() {
     A.device().then(function (d) {
-      if (!d) {            /* 엔드포인트 미제공 → 존재 여부만 */
+      if (!d) {            /* device 응답 없음 = API 실패/폴백 (PC꺼짐 또는 서버연결불가) */
+        setBadge('dev-online', '확인 불가', 'off');
+        $('dev-seen').textContent = '—';
+        $('dev-events').textContent = '—';
+        showWait('자녀 PC가 꺼져 있거나 <b>서버에 연결할 수 없어요</b>. PC가 켜지면 자동으로 연결됩니다.');
         A.install().then(function (r) {
           setBadge('dev-linked', r.exists ? '연결됨' : '미등록', r.exists ? 'ok' : 'off');
-          setBadge('dev-online', '정보 없음', '');
-          $('dev-seen').textContent = '—';
-          $('dev-events').textContent = '—';
-          $('verify-out').textContent = '온라인·기록 수는 서버 준비 중입니다. 연결 여부만 표시합니다.';
         }).catch(function () {
           setBadge('dev-linked', '확인 실패', 'off');
         });
         return;
       }
-      setBadge('dev-linked', d.linked ? '연결됨' : '미등록', d.linked ? 'ok' : 'off');
-      setBadge('dev-online', d.online ? '온라인' : '오프라인', d.online ? 'ok' : 'off');
-      $('dev-seen').textContent = fmtSeen(d.last_seen);
-      $('dev-events').textContent = (typeof d.events === 'number') ? d.events.toLocaleString() + ' 건' : '—';
-      if (d.device_id) {
-        $('verify-out').textContent = '기기 ID: ' + d.device_id;
-      }
+      var on = applyDevice(d);
+      if (on && d.device_id) { $('verify-out').textContent = '기기 ID: ' + d.device_id; }
     }).catch(function () {
+      /* 서버까지 꺼짐/연결불가 폴백 */
       setBadge('dev-linked', '확인 실패', 'off');
+      setBadge('dev-online', '확인 불가', 'off');
+      showWait('자녀 PC가 꺼져 있거나 <b>서버에 연결할 수 없어요</b>. PC가 켜지면 자동으로 연결됩니다.');
     });
   }
 
@@ -227,11 +249,8 @@ a { color: inherit; }
     b.disabled = true; b.textContent = '확인 중…';
     A.device().then(function (dv) {
       if (dv) {
-        setBadge('dev-linked', dv.linked ? '연결됨' : '미등록', dv.linked ? 'ok' : 'off');
-        setBadge('dev-online', dv.online ? '온라인' : '오프라인', dv.online ? 'ok' : 'off');
-        $('dev-seen').textContent = fmtSeen(dv.last_seen);
-        $('dev-events').textContent = (typeof dv.events === 'number') ? dv.events.toLocaleString() + ' 건' : '—';
-        out.textContent = dv.linked ? ('기기 ID: ' + (dv.device_id || '—')) : '아직 설치 신호가 없습니다. 설치 파일을 실행한 뒤 다시 확인해 주세요.';
+        var _on = applyDevice(dv);
+        out.textContent = !dv.linked ? '아직 설치 신호가 없습니다. 설치 파일을 실행한 뒤 다시 확인해 주세요.' : (_on ? ('기기 ID: ' + (dv.device_id || '—')) : '자녀 PC가 꺼져 있어요. PC를 켜면 자동으로 연결됩니다.');
         return null;
       }
       return A.install();
@@ -246,6 +265,10 @@ a { color: inherit; }
       b.disabled = false; b.textContent = '연결 확인';
     });
   });
+
+  /* P5: 이벤트 기반 자동 재확인(폴링 아님) — 탭 복귀/포커스 시 상태 재조회 */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && A.isLoggedIn()) loadDevice(); });
+  window.addEventListener('focus', function () { if (A.isLoggedIn()) loadDevice(); });
 
   load();
 })();
