@@ -80,9 +80,9 @@ a { color: inherit; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
   background: #fff; border-top: 1px solid rgba(0,0,0,0.08);
   box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
-  padding: 12px 20px; display: flex; align-items: center; gap: 12px;
   font-family: 'Pretendard Variable', sans-serif; letter-spacing: -0.01em;
 }
+.sticky-cta-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
 .sticky-cta-txt { flex: 1; font-size: 13px; color: rgba(0,0,0,0.7); line-height: 1.4; }
 .sticky-cta-txt strong { color: #2F5D50; font-weight: 700; }
 
@@ -147,7 +147,7 @@ a { color: inherit; }
   h1[style*="font-size"] { font-size: 30px !important; line-height: 1.25 !important; }
   h2[style*="font-size"] { font-size: 24px !important; }
   body { padding-bottom: 84px; }
-  .sticky-cta-bar { padding: 10px 14px; gap: 8px; }
+  .sticky-cta-inner { padding: 10px 14px; gap: 8px; }
   .sticky-cta-txt { font-size: 12.5px !important; line-height: 1.4 !important; }
   .sticky-cta-bar .btn { padding: 10px 16px; min-height: 44px; white-space: nowrap; }
   #fos-chat { bottom: 92px !important; }
@@ -418,6 +418,7 @@ a { color: inherit; }
 
 <!-- Section 6: Social Proof placeholder -->
 <section style="background:#1B342C;padding:72px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;text-align:center;">
+  <div style="max-width:1180px;margin:0 auto;">
   <div style="font-size:12px;font-weight:700;color:#cba258;letter-spacing:0.18em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Live Infrastructure · 2026-06</div>
   <h2 style="font-size:36px;font-weight:700;color:#fff;margin:12px 0 18px;letter-spacing:-0.025em;">지금 이 순간도 가동 중입니다.</h2>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:960px;margin:32px auto 0;text-align:left;">
@@ -437,6 +438,7 @@ a { color: inherit; }
       <div style="font-size:32px;font-weight:700;color:#cba258;letter-spacing:-0.02em;">4</div>
       <div style="font-size:13px;color:rgba(255,255,255,0.65);margin-top:4px;">특허 출원 (KR 특허청)</div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -485,10 +487,12 @@ a { color: inherit; }
 
 <!-- Section 8: CTA Strip -->
 <section style="background:#1B342C;color:#fff;padding:88px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;text-align:center;">
+  <div style="max-width:1180px;margin:0 auto;">
   <div style="font-size:12px;font-weight:700;color:#cba258;letter-spacing:0.18em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:14px;">Get Started</div>
   <h2 style="font-size:44px;font-weight:700;margin:0;letter-spacing:-0.025em;color:#fff;line-height:1.2;">공장에, 또는 가정에<br>먼저 이야기해 보세요.</h2>
   <p style="font-size:17px;color:rgba(255,255,255,0.7);margin:20px 0 32px;">CMXF처럼 실공장 연결부터, 게임치료사 가정 도입까지 — 30분 상담, 비용 없음, 부담 없음.</p>
   <button class="btn btn-inverted btn-xl" onclick="openContact()">무료 상담 예약 →</button>
+  </div>
 </section>
 
 <!-- Footer -->
@@ -601,8 +605,10 @@ a { color: inherit; }
 
 <!-- Sticky CTA Bar -->
 <div class="sticky-cta-bar">
-  <div class="sticky-cta-txt">처음이신가요? <strong>30분 무료 진단</strong>으로 시작해 보세요.</div>
-  <button class="btn btn-filled" onclick="openContact()">무료 상담 예약</button>
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-txt">처음이신가요? <strong>30분 무료 진단</strong>으로 시작해 보세요.</div>
+    <button class="btn btn-filled" onclick="openContact()">무료 상담 예약</button>
+  </div>
 </div>
 
 <!-- Contact Modal -->

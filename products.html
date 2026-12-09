@@ -22,7 +22,8 @@ a { color: inherit; }
 .btn-outlined { background:transparent;color:#2F5D50;border-color:#2F5D50; }
 .btn-dark-outlined { background:transparent;color:rgba(0,0,0,0.87);border-color:rgba(0,0,0,0.87); }
 .btn-xl { padding:16px 36px;font-size:16px; }
-.sticky-cta-bar { position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid rgba(0,0,0,0.08);box-shadow:0 -2px 8px rgba(0,0,0,0.06);padding:12px 20px;display:flex;align-items:center;gap:12px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.sticky-cta-bar { position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid rgba(0,0,0,0.08);box-shadow:0 -2px 8px rgba(0,0,0,0.06);font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.sticky-cta-inner { max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px; }
 .sticky-cta-txt { flex:1;font-size:13px;color:rgba(0,0,0,0.7);line-height:1.4; }
 .sticky-cta-txt strong { color:#2F5D50;font-weight:700; }
 .frap-btn { position:fixed;right:24px;bottom:88px;width:56px;height:56px;border-radius:50%;background:#3A7361;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 6px rgba(0,0,0,0.24),0 8px 12px rgba(0,0,0,0.14);transition:all 0.2s ease;z-index:100; }
@@ -54,7 +55,7 @@ a { color: inherit; }
   h1[style*="font-size"] { font-size: 30px !important; line-height: 1.25 !important; }
   h2[style*="font-size"] { font-size: 24px !important; }
   body { padding-bottom: 84px; }
-  .sticky-cta-bar { padding: 10px 14px; gap: 8px; }
+  .sticky-cta-inner { padding: 10px 14px; gap: 8px; }
   .sticky-cta-txt { font-size: 12.5px !important; line-height: 1.4 !important; }
   .sticky-cta-bar .btn { padding: 10px 16px; min-height: 44px; white-space: nowrap; }
   #fos-chat { bottom: 92px !important; }
@@ -88,8 +89,10 @@ a { color: inherit; }
 
 <!-- Hero -->
 <section style="background:#f2f0eb;padding:96px 40px 56px;text-align:center;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:1180px;margin:0 auto;">
   <h1 style="font-size:60px;font-weight:700;color:#2F5D50;margin:0 0 20px;letter-spacing:-0.025em;line-height:1.15;">네 프로덕트, 한 원칙.</h1>
   <p style="font-size:19px;line-height:1.75;color:rgba(0,0,0,0.72);max-width:720px;margin:0 auto;">가정(게임치료사)과 산업(SCAF·SCCU·Factory Twin Builder)을 가로지르는 비침습 AI. 지금 실제로 가동 중입니다.</p>
+  </div>
 </section>
 
 <!-- Products Section -->
@@ -206,8 +209,10 @@ a { color: inherit; }
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
 </button>
 <div class="sticky-cta-bar">
-  <div class="sticky-cta-txt">처음이신가요? <strong>30분 무료 진단</strong>으로 시작해 보세요.</div>
-  <button class="btn btn-filled" onclick="openContact()">무료 상담 예약</button>
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-txt">처음이신가요? <strong>30분 무료 진단</strong>으로 시작해 보세요.</div>
+    <button class="btn btn-filled" onclick="openContact()">무료 상담 예약</button>
+  </div>
 </div>
 <div class="contact-overlay hidden" id="contact-overlay" onclick="closeContact()">
   <div class="contact-modal" onclick="event.stopPropagation()">
