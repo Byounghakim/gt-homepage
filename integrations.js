@@ -72,9 +72,9 @@
     root.innerHTML =
       '<button class="fab" aria-label="챗 상담 열기" title="챗 상담">💬</button>' +
       '<div class="panel" role="dialog" aria-label="챗 상담">' +
-      '<div class="hd">Factory-OS 상담<span style="font-weight:400;font-size:11.5px;opacity:.8">AI 자동응대</span>' +
+      '<div class="hd">게임치료사 GT 상담<span style="font-weight:400;font-size:11.5px;opacity:.8">AI 자동응대</span>' +
       '<button class="x" aria-label="닫기">✕</button></div>' +
-      '<div class="log" id="fos-chat-log"><div class="m a"><div class="b">안녕하세요! 게임치료사·Factory-OS 도입 문의를 도와드립니다. 궁금한 점을 적어 주세요.</div></div></div>' +
+      '<div class="log" id="fos-chat-log"><div class="m a"><div class="b">안녕하세요! 게임치료사 GT 도입 문의를 도와드립니다. 궁금한 점을 적어 주세요.</div></div></div>' +
       '<div class="ft"><textarea id="fos-chat-in" placeholder="메시지를 입력하세요 (Enter 전송)" aria-label="메시지"></textarea>' +
       '<button class="send" id="fos-chat-send">전송</button></div>' +
       '<div style="padding:8px 12px;font-size:11.5px;line-height:1.5;color:rgba(0,0,0,.55);background:#fff;border-top:1px solid rgba(27,52,44,.08)">' +
