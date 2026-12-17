@@ -67,8 +67,9 @@ th { background:#f2f0eb;font-weight:700; }
     <div class="n">1</div>
     <div>
       <h3>설치 파일 내려받기</h3>
-      <p>아래 버튼으로 v1.0 설치 파일(GT_v1.0.zip · 약 4.9GB)을 받습니다. 다운로드가 끝날 때까지 창을 닫지 마세요.</p>
-      <a class="btn btn-filled" href="https://macbook-pro-54.tail1e8f41.ts.net/dl/GT_v1.0.zip" download style="margin-top:12px;">설치 파일 내려받기 (v1.0 · Windows)</a>
+      <p>아래 버튼으로 v1.0 설치 파일(GT_v1.0.zip · <strong>약 4.6GB(4,643MB)</strong> · 빌드 2026-12-06)을 받습니다. 다운로드가 끝날 때까지 창을 닫지 마세요.</p>
+      <a class="btn btn-filled" href="/dl/GT_v1.0.zip" download style="margin-top:12px;">설치 파일 내려받기 (v1.0 · Windows)</a>
+      <p style="margin:10px 0 0;font-size:12.5px;color:rgba(0,0,0,.55);font-family:'JetBrains Mono',monospace;">SHA256 ec0b8618f4bb8e02…cceb77814 · 파일 7,864개</p>
     </div>
   </div>
 
@@ -107,6 +108,22 @@ th { background:#f2f0eb;font-weight:700; }
   <div class="step">
     <div class="n">6</div>
     <div>
+      <h3>부모 QR 연결 (휴대폰)</h3>
+      <p>PC 브라우저에서 <strong>http://[PC주소]:8877/connect</strong> 를 엽니다(설치 화면에 표시되는 주소). 휴대폰 Wi-Fi를 <strong>PC와 같은 공유기</strong>에 연결한 뒤 화면의 <strong>QR을 카메라로 스캔</strong>하면 부모 화면이 바로 열립니다. 초기 비밀번호는 <strong>0000</strong> 이며 부모 화면에서 변경할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">7</div>
+    <div>
+      <h3>알림 확인</h3>
+      <p>부모 화면 오른쪽 위 <strong>알림 아이콘</strong>에서 <strong>승인 요청</strong>(아이 요청 → 보호자 승인/거절)과 <strong>게임 시간 알림</strong>(약속 시간 종료·잔여 시간)이 도착하는지 확인합니다. 알림이 오지 않으면 PC와 휴대폰이 같은 Wi-Fi인지 먼저 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">8</div>
+    <div>
       <h3>보호자 화면 확인</h3>
       <p>아이와 대화를 시작하면 보호자 화면(부모 UI)에서 오늘의 약속·게임 시간·아이 상태를 확인할 수 있습니다. 알림과 원격 지원 요청도 같은 화면에서 처리합니다.</p>
     </div>
@@ -117,10 +134,18 @@ th { background:#f2f0eb;font-weight:700; }
     <tr><th>항목</th><th>권장</th><th>최소</th></tr>
     <tr><td>운영체제</td><td>Windows 11</td><td>Windows 10 (64bit)</td></tr>
     <tr><td>메모리</td><td>8GB 이상</td><td>4GB</td></tr>
-    <tr><td>저장 공간</td><td>15GB 여유</td><td>10GB</td></tr>
+    <tr><td>저장 공간</td><td>15GB 여유 (SLM 팩 포함 시 25GB)</td><td>10GB 여유 (설치 4.9GB + 압축 해제 4.9GB)</td></tr>
     <tr><td>CPU</td><td>4코어 이상</td><td>셀러론급 (저사양 모드)</td></tr>
     <tr><td>주변기기</td><td>USB 마이크(전용 고성능) + 웹캠</td><td>웹캠 마이크</td></tr>
   </table>
+
+  <div class="note" style="margin-top:8px;">
+    <strong>설치 용량 안내</strong><br>
+    · 다운로드 파일 <strong>4.9GB</strong> (GT_v1.0.zip · 4,869,263,205 바이트)<br>
+    · 압축 해제 후 <strong>4.9GB</strong> — 설치 중에는 두 파일이 함께 있어 <strong>최대 9.8GB</strong>가 필요합니다(zip 삭제 후 4.9GB).<br>
+    · <strong>(선택) SLM 팩</strong>은 별도 파일입니다 — 경량 L3 <strong>5.7GB</strong> / 고성능 L4 <strong>9.6GB</strong>.<br>
+    · 저사양(eMMC 64GB) PC는 Windows·여유 공간을 고려해 <strong>15GB 이상 여유</strong>를 권장합니다.
+  </div>
 
   <h2 style="font-size:22px;color:rgba(0,0,0,0.87);margin:40px 0 12px;">자주 묻는 문제</h2>
   <div class="note" style="margin-bottom:12px;"><strong>설치 중 "실행 정책" 오류가 납니다.</strong><br>PowerShell에서 <code style="background:#fff;padding:2px 6px;border-radius:4px;">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> 를 실행한 뒤 다시 설치해 주세요.</div>
@@ -129,7 +154,7 @@ th { background:#f2f0eb;font-weight:700; }
   <div class="note" style="margin-bottom:32px;"><strong>설치 후 화면이 열리지 않습니다.</strong><br>PC를 한 번 재부팅하면 서비스가 자동으로 시작됩니다. 계속 문제가 있으면 <a href="contact.html" style="color:#2F5D50;font-weight:700;">문의</a>로 알려 주세요.</div>
 
   <div style="display:flex;gap:12px;flex-wrap:wrap;">
-    <a class="btn btn-filled btn-xl" href="https://macbook-pro-54.tail1e8f41.ts.net/dl/GT_v1.0.zip" download>설치 파일 내려받기</a>
+    <a class="btn btn-filled btn-xl" href="/dl/GT_v1.0.zip" download>설치 파일 내려받기</a>
     <a class="btn btn-dark-outlined btn-xl" href="contact.html">설치 도움 요청</a>
   </div>
 </main>

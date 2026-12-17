@@ -7,7 +7,10 @@
     if (q) { try { localStorage.setItem('fos_api_base', q.replace(/\/$/, '')); } catch (e) {} return q.replace(/\/$/, ''); }
     var s = '';
     try { s = localStorage.getItem('fos_api_base') || ''; } catch (e) {}
-    return s || 'https://desktop-3p1n9er.tail1e8f41.ts.net';
+    if (s) return s;
+    if (/\.github\.io$/i.test(location.hostname || '')) return 'https://desktop-3p1n9er.tail1e8f41.ts.net';
+    if (location.protocol === 'http:' || location.protocol === 'https:') return location.origin;
+    return 'https://desktop-3p1n9er.tail1e8f41.ts.net';
   })();
   var K = { tok: 'fos_token', email: 'fos_email', iid: 'fos_install', exp: 'fos_exp' };
 

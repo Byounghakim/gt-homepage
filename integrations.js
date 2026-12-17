@@ -1,7 +1,7 @@
 /* integrations.js — 홈페이지 서버 연동 (2026-12-09 fos-정은)
    ①챗 위젯(우하단) → /chat/api/chat (qwen3:4b) ②문의 폼 → /fcs/api/v1/inquiry ③다운로드 → /dl/GT_v1.0.zip */
 (function () {
-  var BASE = 'https://macbook-pro-54.tail1e8f41.ts.net';
+  var BASE = (function(){var q=new URLSearchParams(location.search).get('api');if(q){try{localStorage.setItem('fos_api_base',q.replace(/\/$/,''));}catch(e){}return q.replace(/\/$/,'');}var s='';try{s=localStorage.getItem('fos_api_base')||'';}catch(e){}if(s)return s;var h=location.hostname||'';if(/tail1e8f41\.ts\.net$/.test(h)||h==='localhost'||/^(\d{1,3}\.){3}\d{1,3}$/.test(h))return location.origin;return 'https://desktop-3p1n9er.tail1e8f41.ts.net';})();
   var DL = BASE + '/dl/GT_v1.0.zip';
 
   /* ── ③ 다운로드 버튼 자동 배선 ───────────────────────── */
@@ -106,6 +106,24 @@
       return out.trim();
     }
 
+    /* CHAT_GUARD [2026-12-10 fos-정은] upstream 오류 문구를 사용자에게 노출하지 않는다 */
+    var DEGRADED = false;
+    function looksError(t) {
+      return /\[\s*에러|HTTP Error|Traceback|upstream|ECONN|connection refused|502 Bad|503 Service|504 Gateway/i.test(String(t || ''));
+    }
+    function degrade(msg) {
+      if (DEGRADED) return;
+      DEGRADED = true;
+      try {
+        send.disabled = true; inp.disabled = true;
+        inp.placeholder = '지금은 AI 상담을 사용할 수 없습니다';
+        var sub = root.querySelector('.sub, .hint');
+        if (sub) sub.textContent = 'AI 상담 준비 중 · 문의 폼 이용';
+        var st = root.querySelector('.st, .status');
+        if (st) st.textContent = '준비중';
+      } catch (e) {}
+    }
+
     function ask(text) {
       if (!text.trim()) return;
       add('u', text); history.push({ role: 'user', content: text });
@@ -113,9 +131,11 @@
       var wait = add('a', 'AI 답변 준비 중… (최대 1분 소요)');
       var ctl = new AbortController();
       var to = setTimeout(function(){ try{ctl.abort();}catch(e){} }, 90000);
-      fetch(BASE + '/chat/api/chat', {
+      /* [2026-12-12 fos-소프트 · 상규] 홈페이지 챗봇 → /fcs 프록시 → 대왕서버 /api/v1/inquiry (SLM 즉답)
+         · 파일 분리 유지(리버스프록시) · 응답 {reply} 말풍선 표시 */
+      fetch(BASE + '/fcs/api/v1/inquiry', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
-        body: JSON.stringify({ model: 'qwen3:4b', stream: false, messages: history })
+        body: JSON.stringify({ message: text, reply: true, source: 'homepage-chat' })
       }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
         .then(function (t) { clearTimeout(to); return t; })
         .then(function (t) {
@@ -126,14 +146,20 @@
             if (typeof reply === 'object') reply = reply.content || JSON.stringify(reply);
           } catch (e) {}
           var safe = cleanReply(String(reply));
-          wait.textContent = safe || '(빈 응답)';
+          if (!safe || looksError(safe)) {
+            degrade();
+            wait.textContent = 'AI 상담이 준비 중입니다. 아래 "문의"로 남겨 주시면 사람이 답변드립니다.';
+            return;
+          }
+          wait.textContent = safe;
           history.push({ role: 'assistant', content: safe });
         })
         .catch(function (e) {
           clearTimeout(to);
+          degrade();
           wait.textContent = (e && e.name === 'AbortError')
-            ? '응답이 지연되고 있어요. 잠시 후 다시 시도하시거나, 아래 문의 폼으로 남겨 주시면 사람이 답변드립니다.'
-            : '답변을 받지 못했습니다(' + (e && e.message) + '). 문의 폼으로 남겨 주세요.';
+            ? '응답이 지연되고 있어요. 아래 문의 폼으로 남겨 주시면 사람이 답변드립니다.'
+            : 'AI 상담이 준비 중입니다. 아래 문의 폼으로 남겨 주세요.';
         })
         .then(function () { send.disabled = false; inp.focus(); });
     }
