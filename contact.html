@@ -90,7 +90,7 @@ a { color: inherit; }
   <!-- Hero -->
   <section style="background:#f2f0eb;padding:88px 40px 48px;text-align:center;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
     <h1 style="font-size:56px;font-weight:700;color:#2F5D50;margin:0 0 20px;letter-spacing:-0.025em;line-height:1.15;">이야기를 시작합시다.</h1>
-    <p style="font-size:18px;line-height:1.7;color:rgba(0,0,0,0.72);max-width:580px;margin:0 auto;">게임치료사 가정 도입, SCAF 공장 연결, Factory Twin Builder 시뮬, 연구 협업 — 무엇이든 환영합니다.</p>
+    <p style="font-size:18px;line-height:1.7;color:rgba(0,0,0,0.72);max-width:580px;margin:0 auto;">게임치료사 가정 도입, 기관 도입, 연구 협업 — 무엇이든 환영합니다.</p>
   </section>
 
   <!-- Form body -->
@@ -102,9 +102,7 @@ a { color: inherit; }
         <label class="form-label">문의 유형</label>
         <div style="display:flex;flex-wrap:wrap;gap:8px;" id="category-chips">
           <button class="category-chip active" onclick="selectCat(this)">게임치료사 (가족용)</button>
-          <button class="category-chip" onclick="selectCat(this)">SCAF + SCCU (공장)</button>
-          <button class="category-chip" onclick="selectCat(this)">Factory Twin Builder</button>
-          <button class="category-chip" onclick="selectCat(this)">비침습 통신 계층</button>
+          <button class="category-chip" onclick="selectCat(this)">기관 도입</button>
           <button class="category-chip" onclick="selectCat(this)">연구 협업</button>
           <button class="category-chip" onclick="selectCat(this)">기타</button>
         </div>
@@ -118,7 +116,7 @@ a { color: inherit; }
         </div>
         <div>
           <label class="form-label">소속 (선택)</label>
-          <input class="form-input" id="f-org" type="text" placeholder="예: 보호자 / 제약사 / 연구기관">
+          <input class="form-input" id="f-org" type="text" placeholder="예: 보호자 / 학교 / 기관">
         </div>
       </div>
 
@@ -137,7 +135,7 @@ a { color: inherit; }
       <!-- Message -->
       <div style="margin-bottom:16px;">
         <label class="form-label">문의 내용</label>
-        <textarea class="form-textarea" id="f-msg" placeholder="예: 아이 PC에 게임치료사 도입을 검토 중입니다 / 추출공장에 SCAF 연결을 논의하고 싶습니다 / 비침습 통신 기술에 대해 연구 협업을 제안합니다"></textarea>
+        <textarea class="form-textarea" id="f-msg" placeholder="예: 아이 PC에 게임치료사 도입을 검토 중입니다 / 기관 도입을 문의합니다 / 연구 협업을 제안합니다"></textarea>
       </div>
 
       <div style="font-size:13px;color:rgba(0,0,0,0.55);line-height:1.6;margin-top:8px;margin-bottom:24px;">제출하신 정보는 문의 응대 목적으로만 사용되며, 응대 종료 후 1년간 보관 후 폐기됩니다.</div>

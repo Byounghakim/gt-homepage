@@ -159,58 +159,9 @@ a { color: inherit; }
       </div>
     </div>
 
-    <!-- Category 2: 산업 -->
-    <div class="faq-cat">
-      <div class="faq-cat-eyebrow">카테고리 2</div>
-      <div class="faq-cat-title">SCAF + SCCU + Factory Twin Builder (산업)</div>
-
-      <div class="faq-item">
-        <div class="faq-qrow" onclick="toggleFaq(this)">
-          <div class="faq-q">Q. 기존 공장 장비를 교체하거나 멈춰야 하나요?</div>
-          <div class="faq-chev">⌄</div>
-        </div>
-        <div class="faq-answer hidden">아니요. 비침습 부착이 원칙입니다. CMXF 추출공장도 기존 설비가 가동 중인 상태에서 MQTT(dnature/factory/zone1)로 연결됐습니다. 기존 PLC·장비·라인은 그대로 운영됩니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-qrow" onclick="toggleFaq(this)">
-          <div class="faq-q">Q. AI가 공정을 직접 제어하나요?</div>
-          <div class="faq-chev">⌄</div>
-        </div>
-        <div class="faq-answer hidden">아니요. SCAF 두뇌는 이상 탐지·규칙 제안·권고만 합니다. 실제 제어 결정은 SCCU 엣지 노드와 운영자가 내립니다. 이 분리가 약 만드는 회사처럼 깐깐한 환경에서 안전성과 감사 추적을 보장합니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-qrow" onclick="toggleFaq(this)">
-          <div class="faq-q">Q. 네트워크가 끊기면 공정이 멈추나요?</div>
-          <div class="faq-chev">⌄</div>
-        </div>
-        <div class="faq-answer hidden">아니요. SCCU 엣지 노드가 클라우드 없이 독립 작동합니다. 서버 통신이 끊겨도 엣지 레벨에서 설정된 규칙대로 공정이 계속 운영됩니다. 클라우드·중앙 서버는 모니터링·분석 보조 역할입니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-qrow" onclick="toggleFaq(this)">
-          <div class="faq-q">Q. Factory Twin Builder는 무엇인가요?</div>
-          <div class="faq-chev">⌄</div>
-        </div>
-        <div class="faq-answer hidden">공장 코드를 스캔해 거동을 추출하고 노드 기반 디지털 트윈을 만드는 빌더입니다. 실물 ESP32·센서와 MQTT로 직결해 실시간 상태를 시각화(C 모드)하거나, 밸브·펌프·탱크 수위 적분 경량 모델로 공정 전체를 오프라인 시뮬(B 모드)합니다. 실물 없이 공정을 검증하는 것이 핵심 가치입니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-qrow" onclick="toggleFaq(this)">
-          <div class="faq-q">Q. SCAF만 먼저 도입하고 나중에 확장할 수 있나요?</div>
-          <div class="faq-chev">⌄</div>
-        </div>
-        <div class="faq-answer hidden">네. 데이터 수집(Historian) → 시각화(콘솔) → 규칙 기반 자동화(규칙빌더) → AI 자율화(두뇌) 순으로 단계별 확장합니다. 처음부터 전부 도입할 필요가 없습니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-qrow" onclick="toggleFaq(this)">
-          <div class="faq-q">Q. 실제 연결된 공장 사례가 있나요?</div>
-          <div class="faq-chev">⌄</div>
-        </div>
-        <div class="faq-answer hidden">네. CMXF 추출공장이 현재 실연결 상태입니다. MQTT 브로커로 장비 26개가 온라인이고, Historian이 cycle_state·booster_state·device_health·valve_ping 등 6종 measurement를 24시간 적재 중입니다.</div>
-      </div>
-    </div>
-
     <!-- Category 3: 회사·연구·특허출원 -->
     <div class="faq-cat">
-      <div class="faq-cat-eyebrow">카테고리 3</div>
+      <div class="faq-cat-eyebrow">카테고리 2</div>
       <div class="faq-cat-title">회사 · 연구 · 특허출원</div>
 
       <div class="faq-item">
@@ -218,21 +169,21 @@ a { color: inherit; }
           <div class="faq-q">Q. 논문은 게재되었나요?</div>
           <div class="faq-chev">⌄</div>
         </div>
-        <div class="faq-answer hidden">두 편이 동료 심사 중입니다. IJCCI(게임코치 AI 비침습 집 안에서 도는 AI 기반 게임중독 개입), CII(Factory-OS SCAF 비침습 제약 자동화). preprint(bioRxiv·arXiv 등) 없음. 게재 확정 후 본문을 공개합니다.</div>
+        <div class="faq-answer hidden">두 편이 동료 심사 중입니다. 게재가 확정되면 이곳에 공개합니다.</div>
       </div>
       <div class="faq-item">
         <div class="faq-qrow" onclick="toggleFaq(this)">
           <div class="faq-q">Q. 특허출원은 몇 건이고 어떤 기술인가요?</div>
           <div class="faq-chev">⌄</div>
         </div>
-        <div class="faq-answer hidden">4건이 한국 특허청에 출원되어 심사 중입니다. 게임코치AI (10-2026-0056546, 2026-03-30, 13항) / SLM·FOS 통합 (10-2026-0088987, 2026-05-17, 25항, 분할 Track2~7) / VCC (10-2026-0066984, 2026-04-14, 43항) / DN-001(미출원). 청구항 본문은 등록 후 공개합니다.</div>
+        <div class="faq-answer hidden">게임치료사 GT 관련 특허 2건 출원·심사 중: 게임코치AI(10-2026-0056546, 2026-03-30) / 개인격리형 SLM(10-2026-0088987, 2026-05-17). 청구항은 등록 후 공개합니다.</div>
       </div>
       <div class="faq-item">
         <div class="faq-qrow" onclick="toggleFaq(this)">
           <div class="faq-q">Q. Factory-OS는 어떤 회사인가요?</div>
           <div class="faq-chev">⌄</div>
         </div>
-        <div class="faq-answer hidden">Factory-OS는 집 안에서 도는 AI로 아이의 게임 습관과 가족의 디지털 안전을 함께 지키는 회사입니다. 코어 팀 6명 + Advisory 5명이 함께합니다. 2025년 창업 후 특허출원, 논문 투고, 실공장 연결을 거쳐 현재 18개 서버 실가동 인프라를 운영 중입니다.</div>
+        <div class="faq-answer hidden">Factory-OS(팩토리오에스)는 집 PC에서만 도는 AI 게임치료사 GT를 만드는 회사입니다. 대표 김병하 · 사업자등록번호 779-43-01422 · 문의 contact@factory-os.kr</div>
       </div>
     </div>
 
@@ -283,7 +234,7 @@ a { color: inherit; }
     <div style="font-size:12px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;">무료 상담 예약</div>
     <h2 style="font-size:24px;font-weight:700;color:rgba(0,0,0,0.87);margin:6px 0 4px;">30분 진단을 신청해 주세요</h2>
     <div style="font-size:14px;color:rgba(0,0,0,0.58);margin-bottom:20px;">담당자가 1영업일 내로 연락드립니다.</div>
-    <div class="contact-field"><span class="contact-field-label">관심 서비스</span><select><option>게임코치 AI</option><option>SCCU</option><option>자동화 공정개발</option><option>기타 / 잘 모르겠음</option></select></div>
+    <div class="contact-field"><span class="contact-field-label">관심 서비스</span><select><option>게임치료사(가족용)</option><option>기관 도입</option><option>기타</option></select></div>
     <div class="contact-field"><span class="contact-field-label">이름</span><input type="text" placeholder="홍길동"></div>
     <div class="contact-field"><span class="contact-field-label">이메일</span><input type="email" placeholder="you@example.com"></div>
     <div class="contact-field"><span class="contact-field-label">소속 / 역할</span><input type="text" placeholder="예: 보호자 / 제약사 공정개발"></div>
