@@ -150,6 +150,14 @@ th { background:#f2f0eb;font-weight:700; }
     · 저사양(eMMC 64GB) PC는 Windows·여유 공간을 고려해 <strong>15GB 이상 여유</strong>를 권장합니다.
   </div>
 
+  <div class="note" style="margin-top:8px;">
+    <strong>PC 사양별 동작 (자동 감지)</strong><br>
+    · 저사양(2코어·4GB) = 규칙엔진 모드 — AI 대화 없이 타이머·약속·부모 알림·로컬 저장 동작 (타이머·보호자 화면은 그대로)<br>
+    · 보급(4코어·8GB) = 1.7B AI 하나<br>
+    · 고급(4코어·8GB+·GPU) = 1.7B + 대화 4B + 눈(VLM)<br>
+    · AI 모델은 4비트 양자화(Q4_K_M) — 1.7B 3.4GB → 1.1GB · VLM 4B 3.3GB. 쓰는 순간에만 메모리에 올립니다.
+  </div>
+
   <h2 style="font-size:22px;color:rgba(0,0,0,0.87);margin:40px 0 12px;">자주 묻는 문제</h2>
   <div class="note" style="margin-bottom:12px;"><strong>설치 중 "실행 정책" 오류가 납니다.</strong><br>PowerShell에서 <code style="background:#fff;padding:2px 6px;border-radius:4px;">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> 를 실행한 뒤 다시 설치해 주세요.</div>
   <div class="note" style="margin-bottom:12px;"><strong>아이 목소리가 인식되지 않습니다.</strong><br>마이크가 다른 프로그램(화상회의 등)에서 사용 중이면 인식되지 않습니다. 해당 프로그램을 종료하고 초기화를 다시 실행해 주세요.</div>
