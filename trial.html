@@ -207,12 +207,18 @@ select.form-input { appearance:auto; }
       summary.textContent = '신청 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
       summary.classList.add('show');
     }
+    function pending() {
+      btn.disabled = false; btn.textContent = '신청하기';
+      summary.innerHTML = '지금은 신청 접수 연결을 준비 중입니다. 접수가 열리면 이 화면에서 바로 신청하실 수 있습니다. <a href="contact.html" style="color:#7A1A15;font-weight:700">문의하기</a>';
+      summary.classList.add('show');
+      summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     if (TRIAL_API) {
       fetch(TRIAL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json().catch(function(){ return {}; }); })
         .then(done).catch(fail);
     } else {
-      window.setTimeout(done, 300);
+      pending();
     }
   });
 })();
