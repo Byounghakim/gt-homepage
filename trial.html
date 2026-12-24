@@ -195,17 +195,12 @@ select.form-input { appearance:auto; }
       game: $('t-game').value.trim(),
       consent: true
     };
-    /* 접수 API: 소프트 POST /api/v1/trial 신설 예정 — URL 확정 시 TRIAL_API 값만 채우면 전환 */
-    var TRIAL_API = '';
+    /* 접수 API: 소프트 POST /api/v1/trial — https 프론트(ts.net) 라우트 열리면 자동 전환(실패 시 준비중 안내) */
+    var TRIAL_API = 'https://desktop-3p1n9er.tail1e8f41.ts.net/api/v1/trial';
     function done() {
       $('trial-page').classList.add('hidden');
       $('done-page').classList.remove('hidden');
       window.scrollTo(0, 0);
-    }
-    function fail() {
-      btn.disabled = false; btn.textContent = '신청하기';
-      summary.textContent = '신청 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
-      summary.classList.add('show');
     }
     function pending() {
       btn.disabled = false; btn.textContent = '신청하기';
@@ -216,7 +211,7 @@ select.form-input { appearance:auto; }
     if (TRIAL_API) {
       fetch(TRIAL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json().catch(function(){ return {}; }); })
-        .then(done).catch(fail);
+        .then(done).catch(pending);
     } else {
       pending();
     }
