@@ -81,7 +81,7 @@ select.form-input { appearance:auto; }
       <form id="trial-form" novalidate>
         <div style="margin-bottom:22px;">
           <label class="form-label" for="t-name">보호자 이름 <span aria-hidden="true" style="color:#B3261E">*</span></label>
-          <input class="form-input" id="t-name" name="name" type="text" autocomplete="name" maxlength="40" aria-describedby="t-name-err" required>
+          <input class="form-input" id="t-name" name="guardian_name" type="text" autocomplete="name" maxlength="40" aria-describedby="t-name-err" required>
           <div class="field-err" id="t-name-err">보호자 이름을 입력해 주세요.</div>
         </div>
 
@@ -93,7 +93,7 @@ select.form-input { appearance:auto; }
 
         <div style="margin-bottom:22px;">
           <label class="form-label" for="t-grade">자녀 학년 <span aria-hidden="true" style="color:#B3261E">*</span></label>
-          <select class="form-input" id="t-grade" name="grade" aria-describedby="t-grade-err" required>
+          <select class="form-input" id="t-grade" name="child_grade" aria-describedby="t-grade-err" required>
             <option value="">선택해 주세요</option>
             <option value="초1">초등 1학년</option>
             <option value="초2">초등 2학년</option>
@@ -107,7 +107,7 @@ select.form-input { appearance:auto; }
 
         <div style="margin-bottom:22px;">
           <label class="form-label" for="t-pc">PC 사양 <span aria-hidden="true" style="color:#B3261E">*</span></label>
-          <select class="form-input" id="t-pc" name="pc" aria-describedby="t-pc-err" required>
+          <select class="form-input" id="t-pc" name="pc_spec" aria-describedby="t-pc-err" required>
             <option value="">선택해 주세요</option>
             <option value="4코어·8GB 이상">4코어·8GB 이상</option>
             <option value="2코어·4GB">2코어·4GB</option>
@@ -188,19 +188,32 @@ select.form-input { appearance:auto; }
     if (!validate()) return;
     btn.disabled = true; btn.textContent = '신청 중…';
     var data = {
-      name: $('t-name').value.trim(),
+      guardian_name: $('t-name').value.trim(),
       contact: $('t-contact').value.trim(),
-      grade: $('t-grade').value,
-      pc: $('t-pc').value,
+      child_grade: $('t-grade').value,
+      pc_spec: $('t-pc').value,
       game: $('t-game').value.trim(),
-      consent: true,
-      at: new Date().toISOString()
+      consent: true
     };
-    window.setTimeout(function () {
+    /* 접수 API: 소프트 POST /api/v1/trial 신설 예정 — URL 확정 시 TRIAL_API 값만 채우면 전환 */
+    var TRIAL_API = '';
+    function done() {
       $('trial-page').classList.add('hidden');
       $('done-page').classList.remove('hidden');
       window.scrollTo(0, 0);
-    }, 300);
+    }
+    function fail() {
+      btn.disabled = false; btn.textContent = '신청하기';
+      summary.textContent = '신청 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+      summary.classList.add('show');
+    }
+    if (TRIAL_API) {
+      fetch(TRIAL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json().catch(function(){ return {}; }); })
+        .then(done).catch(fail);
+    } else {
+      window.setTimeout(done, 300);
+    }
   });
 })();
 </script>
