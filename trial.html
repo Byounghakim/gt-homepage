@@ -195,8 +195,8 @@ select.form-input { appearance:auto; }
       game: $('t-game').value.trim(),
       consent: true
     };
-    /* 접수 API: 소프트 POST /api/v1/trial — https 프론트(ts.net) 라우트 열리면 자동 전환(실패 시 준비중 안내) */
-    var TRIAL_API = 'https://desktop-3p1n9er.tail1e8f41.ts.net/api/v1/trial';
+    /* 접수 API: 소프트 POST /api/v1/trial — 공개 Quick Tunnel(임시 https) 라우트 — 실패 시 준비중 안내 */
+    var TRIAL_API = 'https://modular-caring-bye-milan.trycloudflare.com/api/v1/trial';
     function done() {
       $('trial-page').classList.add('hidden');
       $('done-page').classList.remove('hidden');
