@@ -8,9 +8,9 @@
     var s = '';
     try { s = localStorage.getItem('fos_api_base') || ''; } catch (e) {}
     if (s) return s;
-    if (/\.github\.io$/i.test(location.hostname || '')) return 'https://desktop-3p1n9er.tail1e8f41.ts.net';
+    if (/\.github\.io$/i.test(location.hostname || '')) return 'https://gt.factory-os.co.uk';
     if (location.protocol === 'http:' || location.protocol === 'https:') return location.origin;
-    return 'https://desktop-3p1n9er.tail1e8f41.ts.net';
+    return 'https://gt.factory-os.co.uk';
   })();
   var K = { tok: 'fos_token', email: 'fos_email', iid: 'fos_install', exp: 'fos_exp' };
 

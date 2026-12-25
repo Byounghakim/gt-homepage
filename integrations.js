@@ -1,16 +1,28 @@
 /* integrations.js — 홈페이지 서버 연동 (2026-12-09 fos-정은)
    ①챗 위젯(우하단) → /chat/api/chat (qwen3:4b) ②문의 폼 → /fcs/api/v1/inquiry ③다운로드 → /dl/GT_v1.0.zip */
 (function () {
-  var BASE = (function(){var q=new URLSearchParams(location.search).get('api');if(q){try{localStorage.setItem('fos_api_base',q.replace(/\/$/,''));}catch(e){}return q.replace(/\/$/,'');}var s='';try{s=localStorage.getItem('fos_api_base')||'';}catch(e){}if(s)return s;var h=location.hostname||'';if(/tail1e8f41\.ts\.net$/.test(h)||h==='localhost'||/^(\d{1,3}\.){3}\d{1,3}$/.test(h))return location.origin;return 'https://desktop-3p1n9er.tail1e8f41.ts.net';})();
+  var BASE = (function(){var q=new URLSearchParams(location.search).get('api');if(q){try{localStorage.setItem('fos_api_base',q.replace(/\/$/,''));}catch(e){}return q.replace(/\/$/,'');}var s='';try{s=localStorage.getItem('fos_api_base')||'';}catch(e){}if(s)return s;var h=location.hostname||'';if(/tail1e8f41\.ts\.net$/.test(h)||h==='localhost'||/^(\d{1,3}\.){3}\d{1,3}$/.test(h))return location.origin;return 'https://gt.factory-os.co.uk';})();
   var DL = BASE + '/dl/GT_v1.0.zip';
 
-  /* ── ③ 다운로드 버튼 자동 배선 ───────────────────────── */
+  /* ── ③ 다운로드 버튼 자동 배선 — 2026-12-25: /dl 공개 전(게이트 404) → '준비중' 안내 ── */
+  function dlSoonToast() {
+    var m = document.getElementById('fos-dl-toast');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'fos-dl-toast';
+      m.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:#2F5D50;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;line-height:1.5;z-index:10001;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center';
+      document.body.appendChild(m);
+    }
+    m.textContent = '설치 파일은 아직 준비 중입니다. 오픈 알림은 문의 페이지에서 신청해 주세요.';
+    m.style.display = 'block';
+    clearTimeout(dlSoonToast._t);
+    dlSoonToast._t = setTimeout(function () { m.style.display = 'none'; }, 3500);
+  }
   function wireDownload() {
     document.querySelectorAll('a,button').forEach(function (el) {
       var t = (el.textContent || '').trim();
       if (/다운로드|내려받기|설치 파일|Download/i.test(t)) {
-        if (el.tagName === 'A') { el.href = DL; el.setAttribute('download', ''); }
-        else { el.addEventListener('click', function () { location.href = DL; }); }
+        if (el.tagName === 'A') { el.removeAttribute('href'); el.removeAttribute('download'); }
+        if (!el.hasAttribute('onclick')) el.addEventListener('click', function (ev) { ev.preventDefault(); dlSoonToast(); });
         el.setAttribute('data-dl', '1');
       }
     });
@@ -72,13 +84,13 @@
     root.innerHTML =
       '<button class="fab" aria-label="챗 상담 열기" title="챗 상담">💬</button>' +
       '<div class="panel" role="dialog" aria-label="챗 상담">' +
-      '<div class="hd">게임치료사 GT 상담<span style="font-weight:400;font-size:11.5px;opacity:.8">AI 자동응대</span>' +
+      '<div class="hd">게임치료사 GT 상담<span style="font-weight:400;font-size:11.5px;opacity:.8">준비 중</span>' +
       '<button class="x" aria-label="닫기">✕</button></div>' +
-      '<div class="log" id="fos-chat-log"><div class="m a"><div class="b">안녕하세요! 게임치료사 GT 도입 문의를 도와드립니다. 궁금한 점을 적어 주세요.</div></div></div>' +
-      '<div class="ft"><textarea id="fos-chat-in" placeholder="메시지를 입력하세요 (Enter 전송)" aria-label="메시지"></textarea>' +
-      '<button class="send" id="fos-chat-send">전송</button></div>' +
+      '<div class="log" id="fos-chat-log"><div class="m a"><div class="b">AI 상담은 준비 중입니다. 아래 문의 폼을 이용해 주세요.</div></div></div>' +
+      '<div class="ft"><textarea id="fos-chat-in" placeholder="AI 상담 준비 중 — 문의 폼을 이용해 주세요" aria-label="메시지" disabled></textarea>' +
+      '<button class="send" id="fos-chat-send" disabled>전송</button></div>' +
       '<div style="padding:8px 12px;font-size:11.5px;line-height:1.5;color:rgba(0,0,0,.55);background:#fff;border-top:1px solid rgba(27,52,44,.08)">' +
-      'AI 자동응대입니다. 설치·요금·계약은 <a href="install.html" style="color:#2F5D50;font-weight:700">설치 가이드</a> · ' +
+      '설치·요금·계약은 <a href="install.html" style="color:#2F5D50;font-weight:700">설치 가이드</a> · ' +
       '<a href="contact.html" style="color:#2F5D50;font-weight:700">문의</a>로 확인해 주세요.</div></div>';
     document.body.appendChild(root);
 
