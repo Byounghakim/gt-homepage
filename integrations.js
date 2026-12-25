@@ -84,11 +84,11 @@
     root.innerHTML =
       '<button class="fab" aria-label="챗 상담 열기" title="챗 상담">💬</button>' +
       '<div class="panel" role="dialog" aria-label="챗 상담">' +
-      '<div class="hd">게임치료사 GT 상담<span style="font-weight:400;font-size:11.5px;opacity:.8">준비 중</span>' +
+      '<div class="hd">게임치료사 GT 상담' +
       '<button class="x" aria-label="닫기">✕</button></div>' +
-      '<div class="log" id="fos-chat-log"><div class="m a"><div class="b">AI 상담은 준비 중입니다. 아래 문의 폼을 이용해 주세요.</div></div></div>' +
-      '<div class="ft"><textarea id="fos-chat-in" placeholder="AI 상담 준비 중 — 문의 폼을 이용해 주세요" aria-label="메시지" disabled></textarea>' +
-      '<button class="send" id="fos-chat-send" disabled>전송</button></div>' +
+      '<div class="log" id="fos-chat-log"><div class="m a"><div class="b">안녕하세요! 게임치료사 GT 상담입니다. 궁금한 점을 남겨 주세요.</div></div></div>' +
+      '<div class="ft"><textarea id="fos-chat-in" placeholder="궁금한 점을 입력하세요" aria-label="메시지"></textarea>' +
+      '<button class="send" id="fos-chat-send">전송</button></div>' +
       '<div style="padding:8px 12px;font-size:11.5px;line-height:1.5;color:rgba(0,0,0,.55);background:#fff;border-top:1px solid rgba(27,52,44,.08)">' +
       '설치·요금·계약은 <a href="install.html" style="color:#2F5D50;font-weight:700">설치 가이드</a> · ' +
       '<a href="contact.html" style="color:#2F5D50;font-weight:700">문의</a>로 확인해 주세요.</div></div>';
