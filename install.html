@@ -210,5 +210,26 @@ th { background:#f2f0eb;font-weight:700; }
   document.addEventListener('click',function(e){ if(!n.contains(e.target)) setOpen(false); });
 })();
 </script>
+
+<script>
+/* 2026-12-27 다운로드 준비중 안내 — /dl 미오픈(404) 대응 최소 패치 (상규 승인 ②) */
+(function(){
+  function dlToast(){
+    var m=document.getElementById('fos-dl-toast');
+    if(!m){m=document.createElement('div');m.id='fos-dl-toast';
+      m.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:#2F5D50;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;line-height:1.5;z-index:10001;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center';
+      document.body.appendChild(m);}
+    m.textContent='설치 파일은 아직 준비 중입니다. 오픈 알림은 문의 페이지에서 신청해 주세요.';
+    m.style.display='block';clearTimeout(dlToast._t);
+    dlToast._t=setTimeout(function(){m.style.display='none';},3500);
+  }
+  document.querySelectorAll('a[href*="/dl/GT_v1.0.zip"]').forEach(function(a){
+    a.removeAttribute('href');a.removeAttribute('download');
+    a.setAttribute('role','button');a.setAttribute('tabindex','0');
+    a.addEventListener('click',function(e){e.preventDefault();dlToast();});
+    a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();dlToast();}});
+  });
+})();
+</script>
 </body>
 </html>
