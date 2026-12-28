@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산업·공장 자동화 — SCAF + SCCU | Factory-OS</title>
+<meta property="og:title" content="산업·공장 자동화 — SCAF + SCCU | Factory-OS">
+<meta name="description" content="Factory-OS 산업 부문 — SCAF + SCCU 통합관제와 Factory Twin Builder. 기존 설비를 멈추지 않고 공장 데이터를 수집·분석·자동화합니다. 가정용 게임치료사 GT와는 데이터·시스템을 완전히 분리했습니다.">
+<meta property="og:description" content="Factory-OS 산업 부문 — SCAF + SCCU 통합관제와 Factory Twin Builder. 기존 설비를 멈추지 않고 공장 데이터를 수집·분석·자동화합니다.">
+<meta property="og:image" content="https://factory-os.co.uk/og-image.png">
+<link rel="stylesheet" href="./colors_and_type.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0; padding-bottom: 72px; }
+a { color: inherit; }
+.fos-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: #fff; height: 72px;
+  display: flex; align-items: center; padding: 0 40px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 2px 2px rgba(0,0,0,0.06), 0 0 2px rgba(0,0,0,0.07);
+  font-family: 'Pretendard Variable', sans-serif; letter-spacing: -0.01em;
+}
+.fos-nav-logo { width:32px;height:32px;border-radius:8px;background:#2F5D50;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:12px; }
+.fos-nav-wordmark { font-weight:700;font-size:18px;color:#2F5D50;margin-right:32px;letter-spacing:-0.02em;text-decoration:none; }
+.fos-nav-links { display:flex;gap:28px;align-items:center;flex:1; }
+.fos-nav-link { color:rgba(0,0,0,0.87);font-weight:500;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;padding-bottom:4px;text-decoration:none; }
+.fos-nav-link.active { color:#2F5D50;font-weight:600;border-bottom-color:#2F5D50; }
+.fos-nav-right { display:flex;gap:10px;align-items:center; }
+.btn { font-family:'Pretendard Variable','Pretendard',sans-serif;letter-spacing:-0.01em;font-size:14px;font-weight:600;border-radius:50px;cursor:pointer;transition:all 0.2s ease;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:7px 16px; }
+.btn:active { transform:scale(0.95); }
+.btn-filled { background:#3A7361;color:#fff;border-color:#3A7361; }
+.btn-outlined { background:transparent;color:#2F5D50;border-color:#2F5D50; }
+.btn-dark-outlined { background:transparent;color:rgba(0,0,0,0.87);border-color:rgba(0,0,0,0.87); }
+.btn-inverted { background:#fff;color:#2F5D50;border-color:#fff; }
+.btn-xl { padding:16px 36px;font-size:16px; }
+.sticky-cta-bar { position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid rgba(0,0,0,0.08);box-shadow:0 -2px 8px rgba(0,0,0,0.06);padding:12px 20px;display:flex;align-items:center;gap:12px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.sticky-cta-txt { flex:1;font-size:13px;color:rgba(0,0,0,0.7);line-height:1.4; }
+.sticky-cta-txt strong { color:#2F5D50;font-weight:700; }
+.frap-btn { position:fixed;right:24px;bottom:88px;width:56px;height:56px;border-radius:50%;background:#3A7361;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 6px rgba(0,0,0,0.24),0 8px 12px rgba(0,0,0,0.14);transition:all 0.2s ease;z-index:100; }
+.frap-btn:active { transform:scale(0.95); }
+.contact-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px; }
+.contact-modal { background:#fff;border-radius:16px;width:100%;max-width:520px;padding:32px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;max-height:90vh;overflow-y:auto; }
+.contact-field { background:#fff;border:1px solid #d6dbde;border-radius:4px;padding:12px 14px;position:relative;margin-bottom:12px; }
+.contact-field-label { position:absolute;top:-7px;left:12px;background:#fff;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:rgba(0,0,0,0.7); }
+.contact-field input,.contact-field select,.contact-field textarea { width:100%;border:none;outline:none;font-size:15px;font-family:inherit;color:rgba(0,0,0,0.87);background:transparent;letter-spacing:-0.01em; }
+.contact-field textarea { resize:vertical;min-height:80px; }
+.hidden { display:none !important; }
+
+/* mobile nav + layout (2026-12-09 정은: 390 가로스크롤 0) */
+@media (max-width: 900px) {
+  .fos-nav { height: auto; min-height: 72px; padding: 8px 16px; flex-wrap: wrap; row-gap: 8px; }
+  .fos-nav-wordmark { margin-right: 16px; }
+  .fos-nav-links { order: 3; flex: 1 0 100%; gap: 16px; overflow-x: auto; padding-bottom: 2px; }
+  .fos-nav-link { flex: 0 0 auto; white-space: nowrap; }
+  .fos-nav-right { margin-left: auto; }
+  section[style*="padding:96px 40px"],section[style*="padding:88px 40px"],section[style*="padding:80px 40px"],section[style*="padding:72px 40px"],section[style*="padding:64px 40px"] { padding: 48px 16px !important; }
+  div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; gap: 24px !important; }
+  h1[style*="font-size:64px"],h1[style*="font-size:56px"],h1[style*="font-size:48px"],h1[style*="font-size:44px"],h1[style*="font-size:40px"] { font-size: 32px !important; }
+  img,svg,canvas,iframe,table { max-width: 100% !important; }
+  [style*="min-width:"] { min-width: 0 !important; }
+}
+
+/* mobile typography + sticky bar (2026-12-09 정은) */
+@media (max-width: 560px) {
+  h1[style*="font-size"] { font-size: 30px !important; line-height: 1.25 !important; }
+  h2[style*="font-size"] { font-size: 24px !important; }
+  body { padding-bottom: 84px; }
+  .sticky-cta-bar { padding: 10px 14px; gap: 8px; }
+  .sticky-cta-txt { font-size: 12.5px !important; line-height: 1.4 !important; }
+  .sticky-cta-bar .btn { padding: 10px 16px; min-height: 44px; white-space: nowrap; }
+  #fos-chat { bottom: 92px !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="fos-nav">
+  <a href="gt.html" style="display:flex;align-items:center;text-decoration:none;">
+    <div class="fos-nav-logo">F</div>
+    <div class="fos-nav-wordmark">게임치료사 GT</div>
+  </a>
+  <button class="fos-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="fos-nav-links">☰</button>
+  <div class="fos-nav-links" id="fos-nav-links">
+    <a href="gt.html" class="fos-nav-link">게임치료사</a>
+    <a href="home.html" class="fos-nav-link">홈</a>
+    <a href="products.html" class="fos-nav-link">프로덕트</a>
+    <a href="industrial.html" class="fos-nav-link active">산업 자동화</a>
+    <a href="install.html" class="fos-nav-link">설치 가이드</a>
+    <a href="about.html" class="fos-nav-link">회사 소개</a>
+    <a href="patents.html" class="fos-nav-link">특허 포트폴리오</a>
+    <a href="research.html" class="fos-nav-link">연구(진행중)</a>
+    <a href="contact.html" class="fos-nav-link">문의</a>
+  </div>
+  <div class="fos-nav-right">
+    <a href="login.html" class="btn btn-dark-outlined" data-fos-auth>로그인</a>
+    <a href="signup.html" class="btn btn-filled">회원가입</a>
+    <a href="contact.html" class="btn btn-filled">무료 상담 예약</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="background:#f2f0eb;padding:96px 40px 72px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:860px;margin:0 auto;text-align:center;">
+    <div style="font-size:13px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:14px;">산업 · 공장 자동화 — 별도 사업</div>
+    <h1 style="font-size:60px;font-weight:700;color:#2F5D50;margin:0;letter-spacing:-0.025em;line-height:1.15;">SCAF + SCCU,<br>공장 자동화.</h1>
+    <p style="font-size:19px;line-height:1.75;color:rgba(0,0,0,0.72);max-width:720px;margin:20px auto 0;">기존 설비를 멈추지 않고, 공장 데이터를 수집·분석·자동화합니다.<br>가정용 게임치료사 GT와는 데이터·시스템을 완전히 분리한 산업 전용 기술입니다.</p>
+  </div>
+</section>
+
+<!-- 분리 안내 -->
+<section style="background:#fff;padding:32px 40px 0;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="background:#f2f0eb;border-left:3px solid #cba258;border-radius:12px;padding:16px 20px;font-size:14px;color:rgba(0,0,0,0.68);line-height:1.6;">
+      <strong>게임치료사 GT(가정용)와 산업 자동화는 데이터·시스템이 완전히 분리되어 있습니다.</strong> 이 페이지는 산업 전용 기술(SCAF · SCCU · Factory Twin Builder)만 다룹니다.
+    </div>
+  </div>
+</section>
+
+<!-- 산업 프로덕트 -->
+<section style="background:#fff;padding:72px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-size:13px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;">Factory-OS 산업 프로덕트 라인</div>
+    <h2 style="font-size:36px;font-weight:700;color:rgba(0,0,0,0.87);margin:8px 0 12px;letter-spacing:-0.02em;max-width:720px;">기존 시스템을 멈추지 않고, 비침습으로 AI를 연결합니다.</h2>
+    <p style="font-size:17px;line-height:1.6;color:rgba(0,0,0,0.58);max-width:680px;margin:0 0 32px;">데이터 수집 → 시각화 → 자동화 순으로 단계별 확장합니다.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <!-- SCAF + SCCU -->
+      <div style="background:#fff;color:rgba(0,0,0,0.87);border-radius:12px;padding:28px;box-shadow:0 0 0.5px rgba(0,0,0,0.14),0 1px 1px rgba(0,0,0,0.24);display:flex;flex-direction:column;justify-content:space-between;min-height:320px;border:1px solid rgba(0,0,0,0.04);">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;">02 · 산업 · 실공장 연결</div>
+          <h3 style="font-size:24px;font-weight:700;margin:0 0 10px;letter-spacing:-0.01em;">SCAF + SCCU</h3>
+          <p style="font-size:15px;line-height:1.6;color:rgba(0,0,0,0.58);margin:0;">S(스캔)·C(싱크/DX)·A(자동화·DB수집)·F(공장통합) 4축 통합관제. CMXF 추출공장 실연결(MQTT, 장비 26개 온라인). 엣지 두뇌 SCCU가 클라우드 없이 결정. Historian이 6종 measurement 실시간 적재.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;margin-bottom:24px;">
+            <span style="font-size:12px;padding:4px 10px;border-radius:50px;background:#f2f0eb;color:rgba(0,0,0,0.7);">CMXF 실연결</span>
+            <span style="font-size:12px;padding:4px 10px;border-radius:50px;background:#f2f0eb;color:rgba(0,0,0,0.7);">InfluxDB 적재 중</span>
+            <span style="font-size:12px;padding:4px 10px;border-radius:50px;background:#f2f0eb;color:rgba(0,0,0,0.7);">CII 심사 중</span>
+          </div>
+        </div>
+        <a href="contact.html" style="display:inline-flex;align-items:center;gap:6px;color:#2F5D50;font-weight:600;font-size:14px;text-decoration:none;">도입 문의 →</a>
+      </div>
+
+      <!-- Factory Twin Builder -->
+      <div style="background:#fff;color:rgba(0,0,0,0.87);border-radius:12px;padding:28px;box-shadow:0 0 0.5px rgba(0,0,0,0.14),0 1px 1px rgba(0,0,0,0.24);display:flex;flex-direction:column;justify-content:space-between;min-height:320px;border:1px solid rgba(0,0,0,0.04);">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;">03 · 산업 · 디지털 트윈</div>
+          <h3 style="font-size:24px;font-weight:700;margin:0 0 10px;letter-spacing:-0.01em;">Factory Twin Builder</h3>
+          <p style="font-size:15px;line-height:1.6;color:rgba(0,0,0,0.58);margin:0;">코드 스캔으로 공장 거동을 추출해 디지털 트윈을 만드는 노드 기반 빌더. 실물 ESP32와 MQTT 직결(C 모드), 또는 경량 거동 모델로 공정 전체를 오프라인 시뮬(B 모드). 특허·논문·IR의 원천기술.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;margin-bottom:24px;">
+            <span style="font-size:12px;padding:4px 10px;border-radius:50px;background:#f2f0eb;color:rgba(0,0,0,0.7);">MQTT 실물 직결</span>
+            <span style="font-size:12px;padding:4px 10px;border-radius:50px;background:#f2f0eb;color:rgba(0,0,0,0.7);">노드 기반 UI</span>
+            <span style="font-size:12px;padding:4px 10px;border-radius:50px;background:#f2f0eb;color:rgba(0,0,0,0.7);">개발 진행 중</span>
+          </div>
+        </div>
+        <a href="contact.html" style="display:inline-flex;align-items:center;gap:6px;color:#2F5D50;font-weight:600;font-size:14px;text-decoration:none;">문의하기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CMXF 실연결 -->
+<section style="background:#f2f0eb;padding:72px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-size:13px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;">실가동 사례</div>
+    <h2 style="font-size:36px;font-weight:700;color:rgba(0,0,0,0.87);margin:8px 0 12px;letter-spacing:-0.02em;">CMXF 추출공장 실연결.</h2>
+    <p style="font-size:17px;line-height:1.7;color:rgba(0,0,0,0.65);max-width:760px;margin:0 0 24px;">CMXF 실공장이 MQTT(dnature/factory/zone1)로 연결됐습니다. 장비 26개 실측, Historian이 cycle_state·valve_ping 등 6종 measurement를 24시간 InfluxDB에 적재 중입니다.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div style="background:#fff;border-radius:12px;padding:22px 24px;"><div style="font-size:28px;font-weight:800;color:#2F5D50;line-height:1.1;">26대</div><div style="font-size:13.5px;color:rgba(0,0,0,0.6);margin-top:6px;">장비 온라인 (MQTT 실측)</div></div>
+      <div style="background:#fff;border-radius:12px;padding:22px 24px;"><div style="font-size:28px;font-weight:800;color:#2F5D50;line-height:1.1;">6종</div><div style="font-size:13.5px;color:rgba(0,0,0,0.6);margin-top:6px;">measurement · 24시간 시계열 적재</div></div>
+      <div style="background:#fff;border-radius:12px;padding:22px 24px;"><div style="font-size:28px;font-weight:800;color:#2F5D50;line-height:1.1;">18개</div><div style="font-size:13.5px;color:rgba(0,0,0,0.6);margin-top:6px;">서버 실시간 가동 · watchdog 감시</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 작동 원칙 -->
+<section style="background:#fff;padding:72px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-size:13px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;">작동 원칙</div>
+    <h2 style="font-size:36px;font-weight:700;color:rgba(0,0,0,0.87);margin:8px 0 12px;letter-spacing:-0.02em;">공장은 멈추지 않게, 결정은 엣지에서.</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;">
+      <div style="background:#f2f0eb;border-radius:12px;padding:24px;"><h3 style="font-size:19px;font-weight:700;color:#2F5D50;margin:0 0 8px;">비침습 — 기존 설비는 그대로</h3><p style="font-size:15px;line-height:1.65;color:rgba(0,0,0,0.68);margin:0;">부착만으로 연결합니다. CMXF 추출공장도 기존 설비가 가동 중인 상태에서 MQTT로 연결됐고, 기존 PLC·장비·라인은 그대로 운영됩니다.</p></div>
+      <div style="background:#f2f0eb;border-radius:12px;padding:24px;"><h3 style="font-size:19px;font-weight:700;color:#2F5D50;margin:0 0 8px;">엣지 두뇌 SCCU — 클라우드 없이 결정</h3><p style="font-size:15px;line-height:1.65;color:rgba(0,0,0,0.68);margin:0;">SCCU 엣지 노드가 독립 작동합니다. 서버 통신이 끊겨도 엣지에 설정된 규칙대로 공정이 계속 운영됩니다.</p></div>
+      <div style="background:#f2f0eb;border-radius:12px;padding:24px;"><h3 style="font-size:19px;font-weight:700;color:#2F5D50;margin:0 0 8px;">권고와 제어 분리</h3><p style="font-size:15px;line-height:1.65;color:rgba(0,0,0,0.68);margin:0;">SCAF 두뇌는 이상 탐지·규칙 제안·권고만 합니다. 실제 제어 결정은 SCCU 엣지 노드와 운영자가 내립니다 — 안전성과 감사 추적 확보.</p></div>
+      <div style="background:#f2f0eb;border-radius:12px;padding:24px;"><h3 style="font-size:19px;font-weight:700;color:#2F5D50;margin:0 0 8px;">단계별 확장</h3><p style="font-size:15px;line-height:1.65;color:rgba(0,0,0,0.68);margin:0;">데이터 수집(Historian) → 시각화(콘솔) → 규칙 기반 자동화(규칙빌더) → AI 자율화(두뇌). 처음부터 전부 도입할 필요가 없습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:#f2f0eb;padding:72px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="font-size:13px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;">산업 FAQ</div>
+    <h2 style="font-size:36px;font-weight:700;color:rgba(0,0,0,0.87);margin:8px 0 24px;letter-spacing:-0.02em;">자주 묻는 질문 — 산업</h2>
+    <details style="border:1px solid rgba(27,52,44,.12);border-radius:12px;padding:16px 20px;margin:0 0 10px;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:16px;color:rgba(0,0,0,.87);">Q. 기존 공장 장비를 교체하거나 멈춰야 하나요?</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:rgba(0,0,0,.7);">아니요. 비침습 부착이 원칙입니다. CMXF 추출공장도 기존 설비가 가동 중인 상태에서 MQTT(dnature/factory/zone1)로 연결됐습니다. 기존 PLC·장비·라인은 그대로 운영됩니다.</p></details>
+    <details style="border:1px solid rgba(27,52,44,.12);border-radius:12px;padding:16px 20px;margin:0 0 10px;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:16px;color:rgba(0,0,0,.87);">Q. AI가 공정을 직접 제어하나요?</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:rgba(0,0,0,.7);">아니요. SCAF 두뇌는 이상 탐지·규칙 제안·권고만 합니다. 실제 제어 결정은 SCCU 엣지 노드와 운영자가 내립니다. 이 분리가 깐깐한 환경에서 안전성과 감사 추적을 보장합니다.</p></details>
+    <details style="border:1px solid rgba(27,52,44,.12);border-radius:12px;padding:16px 20px;margin:0 0 10px;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:16px;color:rgba(0,0,0,.87);">Q. 네트워크가 끊기면 공정이 멈추나요?</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:rgba(0,0,0,.7);">아니요. SCCU 엣지 노드가 클라우드 없이 독립 작동합니다. 서버 통신이 끊겨도 엣지 레벨에서 설정된 규칙대로 공정이 계속 운영됩니다. 클라우드·중앙 서버는 모니터링·분석 보조 역할입니다.</p></details>
+    <details style="border:1px solid rgba(27,52,44,.12);border-radius:12px;padding:16px 20px;margin:0 0 10px;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:16px;color:rgba(0,0,0,.87);">Q. Factory Twin Builder는 무엇인가요?</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:rgba(0,0,0,.7);">공장 코드를 스캔해 거동을 추출하고 노드 기반 디지털 트윈을 만드는 빌더입니다. 실물 ESP32·센서와 MQTT로 직결해 실시간 상태를 시각화(C 모드)하거나, 밸브·펌프·탱크 수위 적분 경량 모델로 공정 전체를 오프라인 시뮬(B 모드)합니다. 실물 없이 공정을 검증하는 것이 핵심 가치입니다.</p></details>
+    <details style="border:1px solid rgba(27,52,44,.12);border-radius:12px;padding:16px 20px;margin:0 0 10px;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:16px;color:rgba(0,0,0,.87);">Q. SCAF만 먼저 도입하고 나중에 확장할 수 있나요?</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:rgba(0,0,0,.7);">네. 데이터 수집(Historian) → 시각화(콘솔) → 규칙 기반 자동화(규칙빌더) → AI 자율화(두뇌) 순으로 단계별 확장합니다. 처음부터 전부 도입할 필요가 없습니다.</p></details>
+    <details style="border:1px solid rgba(27,52,44,.12);border-radius:12px;padding:16px 20px;margin:0 0 10px;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:16px;color:rgba(0,0,0,.87);">Q. 실제 연결된 공장 사례가 있나요?</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:rgba(0,0,0,.7);">네. CMXF 추출공장이 현재 실연결 상태입니다. MQTT 브로커로 장비 26개가 온라인이고, Historian이 cycle_state·booster_state·device_health·valve_ping 등 6종 measurement를 24시간 적재 중입니다.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:#1B342C;color:#fff;padding:88px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;text-align:center;">
+  <h2 style="font-size:44px;font-weight:700;margin:0;letter-spacing:-0.025em;color:#fff;line-height:1.2;">공장에, 먼저 이야기해 보세요.</h2>
+  <p style="font-size:17px;color:rgba(255,255,255,0.7);margin:20px 0 32px;">CMXF처럼 실공장 연결부터 — 30분 상담, 비용 없음, 부담 없음.</p>
+  <a href="contact.html" class="btn btn-inverted btn-xl">도입 문의</a>
+</section>
+
+<div class="sticky-cta-bar">
+  <div class="sticky-cta-txt">처음이신가요? <strong>30분 무료 진단</strong>으로 시작해 보세요.</div>
+  <button class="btn btn-filled" onclick="openContact()">무료 상담 예약</button>
+</div>
+
+<div class="contact-overlay hidden" id="contact-overlay" onclick="closeContact()">
+  <div class="contact-modal" onclick="event.stopPropagation()">
+    <div style="font-size:12px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;">무료 상담 예약</div>
+    <h2 style="font-size:24px;font-weight:700;color:rgba(0,0,0,0.87);margin:6px 0 4px;letter-spacing:-0.01em;">30분 진단을 신청해 주세요</h2>
+    <div style="font-size:14px;color:rgba(0,0,0,0.58);margin-bottom:20px;">담당자가 1영업일 내로 연락드립니다.</div>
+    <div class="contact-field"><span class="contact-field-label">관심 서비스</span><select><option>게임치료사(가족용)</option><option>기관 도입</option><option>기타</option></select></div>
+    <div class="contact-field"><span class="contact-field-label">이름</span><input type="text" placeholder="홍길동"></div>
+    <div class="contact-field"><span class="contact-field-label">이메일</span><input type="email" placeholder="you@example.com"></div>
+    <div class="contact-field"><span class="contact-field-label">소속 / 역할</span><input type="text" placeholder="예: 보호자 / 학교 / 기관"></div>
+    <div class="contact-field"><span class="contact-field-label">문의 내용 (선택)</span><textarea placeholder="구체적으로 알고 싶은 점이 있다면 적어주세요."></textarea></div>
+    <div style="font-size:12px;color:rgba(0,0,0,0.58);margin-top:8px;line-height:1.5;">제출 시 개인정보처리방침에 동의하는 것으로 간주됩니다.</div>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn btn-filled" style="width:100%;padding:14px 32px;font-size:15px;" onclick="submitContact()">예약하기</button>
+    </div>
+  </div>
+</div>
+<div class="contact-overlay hidden" id="contact-success" onclick="closeSuccess()">
+  <div class="contact-modal" onclick="event.stopPropagation()" style="text-align:center;padding:48px 32px;">
+    <div style="font-size:48px;margin-bottom:8px;">✓</div>
+    <div style="font-size:22px;font-weight:700;color:#2F5D50;margin:0 0 8px;">예약이 접수되었습니다</div>
+    <div style="font-size:14px;color:rgba(0,0,0,0.58);margin-bottom:20px;">1영업일 내로 담당자가 연락드립니다.</div>
+    <button class="btn btn-outlined" onclick="closeSuccess()">닫기</button>
+  </div>
+</div>
+
+<script>
+function openContact(){document.getElementById('contact-overlay').classList.remove('hidden');}
+function closeContact(){document.getElementById('contact-overlay').classList.add('hidden');}
+function submitContact(){document.getElementById('contact-overlay').classList.add('hidden');document.getElementById('contact-success').classList.remove('hidden');}
+function closeSuccess(){document.getElementById('contact-success').classList.add('hidden');}
+</script>
+<script src="./auth.js?v=1209" defer></script>
+<script src="./integrations.js?v=1209" defer></script>
+<div id="fos-legal" style="background:#1B342C;color:rgba(255,255,255,.75);padding:20px 24px;font-family:'Pretendard Variable',sans-serif;font-size:12.5px;text-align:center">
+<a href="terms.html" style="color:#fff;text-decoration:none;margin:0 10px">이용약관</a>·<a href="privacy.html" style="color:#fff;text-decoration:none;margin:0 10px">개인정보처리방침</a>·<a href="contact.html" style="color:#fff;text-decoration:none;margin:0 10px">문의</a>
+</div>
+<style id="fos-fab-fix">
+/* FAB 중복·겹침 정리 [2026-12-09 fos-정은] */
+.frap-btn{display:none !important}
+@media(max-width:900px){
+  /* 모바일: 하단 고정 CTA(sticky)가 상담을 담당 → nav 중복 CTA 숨김 */
+  .fos-nav-right a[href="contact.html"]{display:none !important}
+  #fos-chat{bottom:84px !important}
+  #fos-chat .panel{bottom:68px;height:min(440px,62vh)}
+}
+@media(max-width:430px){
+  #fos-chat{right:14px !important;bottom:88px !important}
+}
+</style>
+<style id="fos-nav-fix">
+/* 모바일 햄버거 nav [2026-12-09 fos-정은] */
+.fos-burger{display:none;background:none;border:0;font-size:22px;line-height:1;color:var(--deep,#2F5D50);cursor:pointer;padding:8px 10px;border-radius:8px;min-width:44px;min-height:44px}
+@media(max-width:900px){
+  .fos-nav{flex-wrap:nowrap;position:sticky;padding:6px 14px;min-height:60px;gap:6px}
+  .fos-nav-wordmark{font-size:16px;margin-right:0}
+  .fos-nav-right{margin-left:auto;order:2}
+  .fos-burger{display:inline-flex;align-items:center;justify-content:center;order:3;margin-left:6px}
+  .fos-nav-links{display:none;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;
+    position:absolute;top:100%;left:0;right:0;background:#fff;padding:6px 16px 14px;
+    box-shadow:0 10px 24px rgba(0,0,0,.14);border-top:1px solid #eef1ef;max-height:76vh;overflow-y:auto;z-index:60;margin:0}
+  .fos-nav.open .fos-nav-links{display:flex}
+  .fos-nav-link{padding:13px 4px;font-size:15px;border-bottom:1px solid #f1f3f2}
+  .fos-nav-link.active{border-bottom:1px solid #f1f3f2;border-left:3px solid var(--deep,#2F5D50);padding-left:10px}
+}
+</style>
+<script>
+(function(){
+  var n=document.querySelector('.fos-nav'), b=document.querySelector('.fos-burger');
+  if(!n||!b) return;
+  function setOpen(o){ n.classList.toggle('open',o); b.setAttribute('aria-expanded',o?'true':'false'); b.textContent=o?'✕':'☰'; b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기'); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!n.classList.contains('open')); });
+  n.querySelectorAll('.fos-nav-links a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false); }); });
+  document.addEventListener('click',function(e){ if(!n.contains(e.target)) setOpen(false); });
+})();
+</script>
+</body>
+</html>
