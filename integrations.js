@@ -118,6 +118,14 @@
       return out.trim();
     }
 
+    /* 상담시간 09:00~18:00 (KST) — 밖이면 상담시간 안내 (박사님 확정 2027-01-02) */
+    function offlineNotice() {
+      var k = new Date(Date.now() + 9 * 3600 * 1000); /* UTC+9 */
+      var h = k.getUTCHours();
+      if (h >= 9 && h < 18) return '잠시 서버 점검 중입니다. 한 시간 이내에 답변 드리겠습니다.';
+      return '지금은 답변 시간이 아닙니다(9시~18시). 상담시간이 되면 한 시간 이내 답변 드리겠습니다.';
+    }
+
     /* CHAT_GUARD [2026-12-10 fos-정은] upstream 오류 문구를 사용자에게 노출하지 않는다 */
     var DEGRADED = false;
     function looksError(t) {
@@ -160,7 +168,7 @@
           var safe = cleanReply(String(reply));
           if (!safe || looksError(safe)) {
             degrade();
-            wait.textContent = 'AI 상담이 준비 중입니다. 아래 "문의"로 남겨 주시면 사람이 답변드립니다.';
+            wait.textContent = offlineNotice();
             return;
           }
           wait.textContent = safe;
@@ -169,9 +177,7 @@
         .catch(function (e) {
           clearTimeout(to);
           degrade();
-          wait.textContent = (e && e.name === 'AbortError')
-            ? '응답이 지연되고 있어요. 아래 문의 폼으로 남겨 주시면 사람이 답변드립니다.'
-            : 'AI 상담이 준비 중입니다. 아래 문의 폼으로 남겨 주세요.';
+          wait.textContent = offlineNotice();
         })
         .then(function () { send.disabled = false; inp.focus(); });
     }
