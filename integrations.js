@@ -122,8 +122,8 @@
     function offlineNotice() {
       var k = new Date(Date.now() + 9 * 3600 * 1000); /* UTC+9 */
       var h = k.getUTCHours();
-      if (h >= 9 && h < 18) return '잠시 서버 점검 중입니다. 한 시간 이내에 답변 드리겠습니다.';
-      return '지금은 답변 시간이 아닙니다(9시~18시). 상담시간이 되면 한 시간 이내 답변 드리겠습니다.';
+      if (h >= 9 && h < 18) return '잠시 서버 점검 중입니다. 24시간 이내에 답변드리겠습니다.';
+      return '지금은 답변 시간이 아닙니다(9시~18시). 업무시간에 문의해 주시면 24시간 이내에 답변드리겠습니다.';
     }
 
     /* CHAT_GUARD [2026-12-10 fos-정은] upstream 오류 문구를 사용자에게 노출하지 않는다 */
@@ -159,11 +159,12 @@
       }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
         .then(function (t) { clearTimeout(to); return t; })
         .then(function (t) {
-          var reply = t;
+          var reply = t, rsrc = '';
           try {
             var j = JSON.parse(t);
             reply = (j.message && (j.message.content || j.message)) || j.content || j.response || j.reply || t;
             if (typeof reply === 'object') reply = reply.content || JSON.stringify(reply);
+            rsrc = String(j.reply_source || '');
           } catch (e) {}
           var safe = cleanReply(String(reply));
           if (!safe || looksError(safe)) {
@@ -171,7 +172,15 @@
             wait.textContent = offlineNotice();
             return;
           }
-          wait.textContent = safe;
+          wait.textContent = safe + (rsrc === 'slm' ? '\n\n· AI 답변' : '');
+          if (rsrc === 'handoff') {
+            var cta = document.createElement('a');
+            cta.href = 'contact.html';
+            cta.textContent = '연락처 남기기 →';
+            cta.style.cssText = 'display:inline-block;margin-top:6px;color:#2F5D50;font-weight:700';
+            wait.appendChild(document.createElement('br'));
+            wait.appendChild(cta);
+          }
           history.push({ role: 'assistant', content: safe });
         })
         .catch(function (e) {
