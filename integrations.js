@@ -141,6 +141,39 @@
       } catch (e) {}
     }
 
+    /* [2027-01-02 박사님] 서버 꺼짐 시 오프라인 접수함(CF Worker)으로 연락처+문의 남기기 */
+    var INBOX = 'https://factory-os.co.uk/_inbox/inquiry';
+    function offerInbox(bubble, text) {
+      bubble.textContent = offlineNotice();
+      var f = document.createElement('div');
+      f.style.cssText = 'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap';
+      var ci = document.createElement('input');
+      ci.type = 'text';
+      ci.placeholder = '연락처(전화 또는 이메일)';
+      ci.setAttribute('aria-label', '연락처');
+      ci.style.cssText = 'flex:1;min-width:150px;padding:6px 8px;border:1px solid rgba(27,52,44,.2);border-radius:8px;font:inherit;font-size:13px';
+      var sb = document.createElement('button');
+      sb.type = 'button'; sb.textContent = '접수';
+      sb.style.cssText = 'padding:6px 12px;border:0;border-radius:8px;background:#2F5D50;color:#fff;font-weight:700;cursor:pointer';
+      f.appendChild(ci); f.appendChild(sb); bubble.appendChild(f);
+      sb.addEventListener('click', function () {
+        var c = (ci.value || '').trim();
+        if (!c) { ci.focus(); return; }
+        sb.disabled = true; sb.textContent = '보내는 중…';
+        fetch(INBOX, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contact: c, message: text, page: location.pathname, ts: new Date().toISOString() })
+        }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
+          .then(function () { bubble.textContent = '접수되었습니다. 상담시간에 답변드리겠습니다.'; })
+          .catch(function () { sb.disabled = false; sb.textContent = '다시 시도'; showTip(bubble, '접수 실패 — 잠시 후 다시 시도해 주세요.'); });
+      });
+    }
+    function showTip(bubble, msg) {
+      var d = document.createElement('div');
+      d.style.cssText = 'margin-top:6px;font-size:12px;color:#8a6a1f';
+      d.textContent = msg; bubble.appendChild(d);
+    }
+
     function ask(text) {
       if (!text.trim()) return;
       add('u', text); history.push({ role: 'user', content: text });
@@ -166,7 +199,7 @@
           var safe = cleanReply(String(reply));
           if (!safe || looksError(safe)) {
             degrade();
-            wait.textContent = offlineNotice();
+            offerInbox(wait, text);
             return;
           }
           wait.textContent = safe + (rsrc === 'slm' ? '\n\n· AI 답변' : '');
@@ -183,7 +216,7 @@
         .catch(function (e) {
           clearTimeout(to);
           degrade();
-          wait.textContent = offlineNotice();
+          offerInbox(wait, text);
         })
         .then(function () { send.disabled = false; inp.focus(); });
     }
